@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صانع الصوت - Novexa AGI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylee.css') }}">
+</head>
+<body>
+
+    <!-- عناصر المشهد الفضائي (الخلفية) -->
+    <div class="space-scene">
+        <div id="twinkling-stars-container"></div>
+        <img src="{{ url_for('static', filename='img/galaxy.png') }}" alt="Galaxy" id="rotatingGalaxy">
+        <img src="{{ url_for('static', filename='img/robot.png') }}" alt="Robot" id="roamingRobot">
+    </div>
+
+    <!-- حاوية المحتوى الرئيسية -->
+    <div class="container">
+
+        <!-- 1. الهيدر بالترتيب الصحيح -->
+        <header class="header">
+            <img src="{{ url_for('static', filename='img/novexa-logo.png') }}" alt="Novexa Logo" class="company-logo">
+            <h2 class="subtitle">صانع الصوت بالذكاء الاصطناعي</h2>
+            <p class="powered-by">Powered by Novexa AGI</p>
+            <button id="settings-btn" class="settings-button">
+                <span class="icon">⚙️</span> الإعدادات
+            </button>
+        </header>
+
+        <!-- 2. الصندوق الزجاجي لوظائف صانع الصوت -->
+        <main class="main-content form-container">
+            <label for="text-input">أدخل النص هنا ليتم تحويله إلى صوت</label>
+            <textarea id="text-input" placeholder="مرحبًا بعالم الصوت..."></textarea>
+
+            <button id="convert-btn" class="convert-button">تحويل إلى صوت</button>
+
+            <div id="audio-result" class="audio-player-container" style="display: none;">
+                <audio controls id="audio-player"></audio>
+            </div>
+            <div id="loader" class="loading-spinner" style="display: none;"></div>
+        </main>
+    </div>
+
+    <!-- 3. النافذة المنبثقة للإعدادات (ستكون مخفية بالـ CSS) -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <h3>إعدادات مزود الخدمة</h3>
+            <label for="tts-provider">مزود الخدمة:</label>
+            <select id="tts-provider">
+                <option value="google">Google Cloud TTS</option>
+                <option value="elevenlabs">ElevenLabs</option>
+            </select>
+            <label for="api-key">API Key (أو محتوى JSON لـ Google):</label>
+            <input type="password" id="api-key" placeholder="ألصق المفتاح هنا">
+            <label for="voice-id">Voice ID / Name:</label>
+            <input type="text" id="voice-id" placeholder="مثال: ar-XA-Standard-A">
+            <div class="modal-actions">
+                <button id="save-settings-btn">حفظ الإعدادات</button>
+                <button id="close-modal-btn">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- استدعاء ملف JavaScript -->
+    <script src="{{ url_for('static', filename='scriptt.js') }}"></script>
+
+</body>
+</html>
